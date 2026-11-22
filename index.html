@@ -151,7 +151,7 @@ function mostrarPoster(id) {
   $("titulo").textContent = atual.titulo;
   $("legenda").innerHTML = Object.entries(atual.cores).map(([nome, cor]) =>
     `<li><span class="bola" style="background:${cor}"></span>${esc(nome)}</li>`).join("");
-  const px = atual.alta_px ? `${atual.alta_px[0]} × ${atual.alta_px[1]} px · 300 dpi (50 × 70 cm)` : "";
+  const px = atual.alta_px ? `${atual.alta_px[0]} × ${atual.alta_px[1]} px · 300 dpi · CMYK (50 × 70 cm)` : "";
   $("infoBaixar").textContent = [`JPEG`, px, atual.alta_mb ? `${atual.alta_mb} MB` : ""].filter(Boolean).join(" · ");
   $("botaoBaixar").disabled = false; $("botaoBaixar").textContent = "Baixar em alta resolução";
   $("rodape").textContent = atual.fonte;
