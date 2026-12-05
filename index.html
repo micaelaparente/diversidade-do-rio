@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Diversidade do Rio</title>
+<title>diversidade do rio em dados</title>
 <meta name="description" content="Espécies do município do Rio de Janeiro vistas ao longo do ano: árvores em flor e aves migratórias.">
 <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
@@ -50,23 +50,21 @@ body {
 .pagina { max-width: 1200px; margin: 0 auto; display: grid; gap: 28px; }
 header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px;
   padding-block: 14px; border-bottom: 1px solid var(--linha); }
-.titulo { display: flex; align-items: center; gap: 10px; }
-h1 { font: 400 24px/1 var(--display); letter-spacing: -.01em; margin: 0; }
-.inicio { display: inline-grid; place-items: center; width: 24px; height: 32px; margin-left: -6px; }
-.dot { width: 10px; height: 10px; background: var(--red); transition: background .15s;
+h1 { font: 400 clamp(30px, 5vw, 48px)/1.08 var(--display); letter-spacing: -.02em; margin: 0 0 8px; text-wrap: balance; }
+.inicio { display: inline-flex; align-items: center; font: 400 24px/32px var(--display); color: var(--fg); text-decoration: none; transition: color .15s; }
+.inicio:hover { color: var(--red); }
+.dot { width: .42em; height: .42em; margin-left: .08em; background: var(--red); transition: background .15s;
   clip-path: polygon(25% 0,75% 0,75% 12.5%,87.5% 12.5%,87.5% 25%,100% 25%,100% 75%,87.5% 75%,87.5% 87.5%,75% 87.5%,75% 100%,25% 100%,25% 87.5%,12.5% 87.5%,12.5% 75%,0 75%,0 25%,12.5% 25%,12.5% 12.5%,25% 12.5%); }
-.inicio:hover .dot { background: var(--fg); }
 a:focus-visible, .poster:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
 
-.descricao { margin: 0; color: var(--muted); font: 400 14px/1.6 var(--sans); }
-.vista { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px 40px; align-items: start; }
-@media (max-width: 760px) { .vista { grid-template-columns: minmax(0, 1fr); } }
+.abertura { display: grid; gap: 8px; }
+.sobre { margin: 0; max-width: 68ch; font: 400 15px/1.6 var(--mono); }
+.descricao { margin: 0; color: var(--muted); font: 400 13px/1.6 var(--mono); }
+.vista { display: grid; grid-template-columns: repeat(2, minmax(0, max(340px, calc((100vh - 80px) * 700 / 980)))); justify-content: start; gap: 48px 40px; align-items: start; }
+@media (max-width: 760px) { .vista { grid-template-columns: minmax(0, 560px); } }
 
-.obra { display: grid; gap: 16px; width: 100%; max-width: max(340px, calc((100vh - 190px) * 700 / 980)); min-width: 0; scroll-margin-top: 16px; }
-.obra:nth-child(odd) { justify-self: end; }
-.obra:nth-child(even) { justify-self: start; }
-@media (max-width: 760px) { .obra:nth-child(n) { justify-self: center; max-width: 560px; } }
-.obra h2 { font-family: var(--display); font-weight: 400; font-size: clamp(24px, 3vw, 32px); line-height: 1.1; margin: 0; }
+.obra { display: grid; gap: 16px; min-width: 0; scroll-margin-top: 16px; }
+.obra h2 { text-transform: lowercase; font-family: var(--display); font-weight: 400; font-size: clamp(24px, 3vw, 32px); line-height: 1.1; margin: 0; }
 .poster { position: relative; width: 100%; aspect-ratio: 700 / 980;
   box-shadow: 0 1px 2px var(--sombra), 0 10px 34px rgba(22, 22, 22, .10); cursor: crosshair; touch-action: manipulation; }
 .poster img { display: block; width: 100%; height: 100%; object-fit: cover; user-select: none; -webkit-user-drag: none; }
@@ -98,13 +96,14 @@ a:focus-visible, .poster:focus-visible { outline: 2px solid var(--acento); outli
 
 <div class="pagina">
   <header>
-    <div class="titulo">
-      <a class="inicio" href="https://micaelaparente.github.io/" aria-label="mica, voltar para o site" title="mica"><span class="dot" aria-hidden="true"></span></a>
-      <h1>diversidade do rio</h1>
-    </div>
+    <a class="inicio" href="https://micaelaparente.github.io/" aria-label="mica, voltar para o site">mica<span class="dot" aria-hidden="true"></span></a>
   </header>
 
-  <p class="descricao">Espécies do município do Rio de Janeiro. Altura: mês do ano. Largura: percentual dos registros.</p>
+  <div class="abertura">
+    <h1>diversidade do rio em dados</h1>
+    <p class="sobre">Os trabalhos foram realizados após a participação no curso de Visualização artística de dados da EAV, ministrado pelos professores Joy Till e Luiz Ludwig.</p>
+    <p class="descricao">Espécies do município do Rio de Janeiro. Altura: mês do ano. Largura: percentual dos registros.</p>
+  </div>
 
   <main class="vista" id="vista"></main>
 </div>
