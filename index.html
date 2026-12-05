@@ -90,11 +90,6 @@ aside .descricao { margin: 0; color: var(--muted); font-size: 13px; }
 .legenda { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 12.5px; }
 .legenda li { display: flex; align-items: center; gap: 8px; }
 .dica { font-size: 12px; color: var(--muted); margin: 0; }
-.baixar { display: grid; gap: 6px; }
-button { font: inherit; font-size: 13px; padding: 10px 14px; border-radius: 3px; border: 1px solid var(--fg);
-  background: var(--fg); color: var(--bg); cursor: pointer; justify-self: start; }
-button[disabled] { opacity: .55; cursor: default; }
-.baixar small { font-size: 11px; color: var(--muted); }
 footer { font-size: 11.5px; color: var(--muted); max-width: 70ch; }
 @media (prefers-reduced-motion: reduce) { .veu, .faixa, .balao { transition: none; } }
 </style>
@@ -117,10 +112,6 @@ footer { font-size: 11.5px; color: var(--muted); max-width: 70ch; }
       <h2 id="titulo"></h2>
       <ul class="legenda" id="legenda"></ul>
       <p class="descricao">Espécies do município do Rio de Janeiro. Altura: mês do ano. Largura: percentual dos registros.</p>
-      <div class="baixar" id="baixar">
-        <button type="button" id="botaoBaixar">Baixar em alta resolução</button>
-        <small id="infoBaixar"></small>
-      </div>
     </aside>
   </main>
 
@@ -132,7 +123,6 @@ const POSTERES = [{"id": "arvores", "titulo": "Árvores em flor", "periodo": "20
 const $ = id => document.getElementById(id);
 const poster = $("poster"), balao = $("balao"), faixa = $("faixa");
 let atual = POSTERES[0], mesAtual = -1;
-let downloads = null;
 
 const pct = p => p >= 0.995 ? "100%" : p < 0.01 ? "<1%" : Math.round(p * 100) + "%";
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
@@ -151,9 +141,6 @@ function mostrarPoster(id) {
   $("titulo").textContent = atual.titulo;
   $("legenda").innerHTML = Object.entries(atual.cores).map(([nome, cor]) =>
     `<li><span class="bola" style="background:${cor}"></span>${esc(nome)}</li>`).join("");
-  const px = atual.alta_px ? `${atual.alta_px[0]} × ${atual.alta_px[1]} px · 300 dpi · CMYK (50 × 70 cm)` : "";
-  $("infoBaixar").textContent = [`JPEG`, px, atual.alta_mb ? `${atual.alta_mb} MB` : ""].filter(Boolean).join(" · ");
-  $("botaoBaixar").disabled = false; $("botaoBaixar").textContent = "Baixar em alta resolução";
   $("rodape").textContent = atual.fonte;
 }
 
@@ -212,36 +199,7 @@ poster.addEventListener("keydown", e => {
 });
 poster.addEventListener("blur", esconder);
 
-// download em alta resolução: no site, link direto; dentro do Claude, o visitante confirma o salvamento
-$("botaoBaixar").addEventListener("click", async () => {
-  const b = $("botaoBaixar");
-  if (!window.claude) {
-    const a = document.createElement("a");
-    a.href = `posteres/${atual.id}/alta.jpg`; a.download = atual.arquivo_alta;
-    document.body.appendChild(a); a.click(); a.remove();
-    return;
-  }
-  if (!downloads) return;
-  b.disabled = true; b.textContent = "Preparando o arquivo…";
-  try {
-    const resp = await fetch(`posteres/${atual.id}/alta.jpg`);
-    if (!resp.ok) throw { code: "fetch" };
-    b.textContent = "Confirme para salvar";
-    await downloads.save({ filename: atual.arquivo_alta, data: await resp.blob() });
-  } catch (err) {
-    if (!err || err.code !== "declined") $("infoBaixar").textContent = "Não foi possível baixar. Tente de novo.";
-  } finally {
-    b.disabled = false; b.textContent = "Baixar em alta resolução";
-  }
-});
-
 function pelaUrl() { mostrarPoster((location.hash || "").slice(1)); }
 window.addEventListener("hashchange", pelaUrl);
 montarNav(); pelaUrl();
-
-(async () => {
-  if (!window.claude) return;
-  try { downloads = await window.claude.use("downloads"); } catch (e) { downloads = null; }
-  if (!downloads) $("baixar").hidden = true;
-})();
 </script>
