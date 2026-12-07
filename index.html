@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>diversidade do rio em dados</title>
-<meta name="description" content="Espécies do município do Rio de Janeiro vistas ao longo do ano: árvores floridas e aves migratórias.">
+<meta name="description" content="Rio de Janeiro em dados: árvores floridas, aves migratórias e as campeãs do carnaval.">
 <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
@@ -103,7 +103,7 @@ a:focus-visible, .arte:focus-visible { outline: 2px solid var(--acento); outline
   <div class="abertura">
     <h1>diversidade do rio em dados</h1>
     <p class="sobre">Os trabalhos foram realizados após a participação no curso de Visualização artística de dados da EAV, ministrado pelos professores Joy Till e Luiz Ludwig.</p>
-    <p class="descricao">Espécies do município do Rio de Janeiro. Altura: mês do ano. Largura: percentual dos registros.</p>
+    <p class="descricao">Rio de Janeiro em dados. Altura: o tempo (mês do ano; no carnaval, o ano). Largura: percentual.</p>
   </div>
 
   <main class="vista" id="vista"></main>
@@ -199,7 +199,76 @@ function montar(p) {
   poster.addEventListener("blur", esconder);
 }
 
-POSTERES.forEach(montar);
+POSTERES.push({"id":"carnaval","tipo":"anos","titulo":"campeãs e vice-campeãs do carnaval","periodo":"1932–2026","fonte":"108 títulos e 88 vices das escolas de samba do rio de janeiro, 1932–2026.\nna vertical, os anos; na horizontal, a % dos lugares no pódio nos anos em volta (±4).\ndados: wikipédia.","cores":{"mangueira":"#ff48b0","portela":"#3d9be9","beija-flor":"#2b4fb8","salgueiro":"#f2343f","império serrano":"#1d7a4e","imperatriz":"#00a95c","mocidade":"#7dd957"},"todas":{"mangueira":"#ff48b0","portela":"#3d9be9","beija-flor":"#2b4fb8","salgueiro":"#f2343f","império serrano":"#1d7a4e","imperatriz":"#00a95c","mocidade":"#7dd957","unidos da tijuca":"#ffe13a","viradouro":"#c8173a","grande rio":"#00a95c","vila isabel":"#7cc8f5","unidos da capela":"#2b4fb8","estácio de sá":"#f2343f","vizinha faladeira":"#2b4fb8","prazer da serrinha":"#8e5bd6","recreio de ramos":"#ff7a2f"},"caixa":[5.074,3.562,89.954,80.916],"anos":[{"a0":1932,"a1":1936,"grupos":[{"nome":"mangueira","t":3,"v":2,"parte":0.4545},{"nome":"portela","t":1,"v":2,"parte":0.2727},{"nome":"unidos da tijuca","t":1,"v":1,"parte":0.1818},{"nome":"recreio de ramos","t":1,"v":0,"parte":0.0909}]},{"a0":1937,"a1":1941,"grupos":[{"nome":"portela","t":2,"v":1,"parte":0.4286},{"nome":"mangueira","t":1,"v":2,"parte":0.4286},{"nome":"vizinha faladeira","t":1,"v":0,"parte":0.1429}]},{"a0":1942,"a1":1946,"grupos":[{"nome":"portela","t":5,"v":0,"parte":0.5556},{"nome":"mangueira","t":0,"v":4,"parte":0.4444}]},{"a0":1947,"a1":1951,"grupos":[{"nome":"portela","t":2,"v":2,"parte":0.2857},{"nome":"império serrano","t":4,"v":0,"parte":0.2857},{"nome":"mangueira","t":2,"v":1,"parte":0.2143},{"nome":"unidos da tijuca","t":0,"v":1,"parte":0.0714},{"nome":"unidos da capela","t":1,"v":0,"parte":0.0714},{"nome":"prazer da serrinha","t":1,"v":0,"parte":0.0714}]},{"a0":1952,"a1":1956,"grupos":[{"nome":"império serrano","t":2,"v":2,"parte":0.5},{"nome":"portela","t":1,"v":1,"parte":0.25},{"nome":"mangueira","t":1,"v":1,"parte":0.25}]},{"a0":1957,"a1":1961,"grupos":[{"nome":"portela","t":4,"v":0,"parte":0.3077},{"nome":"salgueiro","t":1,"v":2,"parte":0.2308},{"nome":"império serrano","t":1,"v":2,"parte":0.2308},{"nome":"mangueira","t":2,"v":0,"parte":0.1538},{"nome":"unidos da capela","t":1,"v":0,"parte":0.0769}]},{"a0":1962,"a1":1966,"grupos":[{"nome":"portela","t":3,"v":0,"parte":0.3},{"nome":"salgueiro","t":2,"v":1,"parte":0.3},{"nome":"mangueira","t":0,"v":2,"parte":0.2},{"nome":"império serrano","t":0,"v":2,"parte":0.2}]},{"a0":1967,"a1":1971,"grupos":[{"nome":"salgueiro","t":2,"v":1,"parte":0.3},{"nome":"mangueira","t":2,"v":1,"parte":0.3},{"nome":"portela","t":1,"v":1,"parte":0.2},{"nome":"império serrano","t":0,"v":2,"parte":0.2}]},{"a0":1972,"a1":1976,"grupos":[{"nome":"mangueira","t":1,"v":3,"parte":0.4},{"nome":"salgueiro","t":2,"v":0,"parte":0.2},{"nome":"império serrano","t":1,"v":1,"parte":0.2},{"nome":"beija-flor","t":1,"v":0,"parte":0.1},{"nome":"portela","t":0,"v":1,"parte":0.1}]},{"a0":1977,"a1":1981,"grupos":[{"nome":"beija-flor","t":3,"v":2,"parte":0.3846},{"nome":"portela","t":1,"v":1,"parte":0.1538},{"nome":"imperatriz","t":2,"v":0,"parte":0.1538},{"nome":"mocidade","t":1,"v":1,"parte":0.1538},{"nome":"mangueira","t":0,"v":1,"parte":0.0769},{"nome":"vila isabel","t":0,"v":1,"parte":0.0769}]},{"a0":1982,"a1":1986,"grupos":[{"nome":"portela","t":1,"v":3,"parte":0.2857},{"nome":"beija-flor","t":1,"v":2,"parte":0.2143},{"nome":"mangueira","t":3,"v":0,"parte":0.2143},{"nome":"império serrano","t":1,"v":1,"parte":0.1429},{"nome":"mocidade","t":1,"v":1,"parte":0.1429}]},{"a0":1987,"a1":1991,"grupos":[{"nome":"mocidade","t":2,"v":1,"parte":0.3},{"nome":"beija-flor","t":0,"v":2,"parte":0.2},{"nome":"mangueira","t":1,"v":1,"parte":0.2},{"nome":"vila isabel","t":1,"v":0,"parte":0.1},{"nome":"imperatriz","t":1,"v":0,"parte":0.1},{"nome":"salgueiro","t":0,"v":1,"parte":0.1}]},{"a0":1992,"a1":1996,"grupos":[{"nome":"imperatriz","t":2,"v":2,"parte":0.4},{"nome":"salgueiro","t":1,"v":1,"parte":0.2},{"nome":"mocidade","t":1,"v":1,"parte":0.2},{"nome":"portela","t":0,"v":1,"parte":0.1},{"nome":"estácio de sá","t":1,"v":0,"parte":0.1}]},{"a0":1997,"a1":2001,"grupos":[{"nome":"beija-flor","t":1,"v":3,"parte":0.4},{"nome":"imperatriz","t":3,"v":0,"parte":0.3},{"nome":"viradouro","t":1,"v":0,"parte":0.1},{"nome":"mocidade","t":0,"v":1,"parte":0.1},{"nome":"mangueira","t":1,"v":0,"parte":0.1}]},{"a0":2002,"a1":2006,"grupos":[{"nome":"beija-flor","t":3,"v":1,"parte":0.4},{"nome":"unidos da tijuca","t":0,"v":2,"parte":0.2},{"nome":"mangueira","t":1,"v":1,"parte":0.2},{"nome":"vila isabel","t":1,"v":0,"parte":0.1},{"nome":"grande rio","t":0,"v":1,"parte":0.1}]},{"a0":2007,"a1":2011,"grupos":[{"nome":"beija-flor","t":3,"v":1,"parte":0.4},{"nome":"unidos da tijuca","t":1,"v":1,"parte":0.2},{"nome":"salgueiro","t":1,"v":1,"parte":0.2},{"nome":"grande rio","t":0,"v":2,"parte":0.2}]},{"a0":2012,"a1":2016,"grupos":[{"nome":"unidos da tijuca","t":2,"v":1,"parte":0.3},{"nome":"salgueiro","t":0,"v":3,"parte":0.3},{"nome":"beija-flor","t":1,"v":1,"parte":0.2},{"nome":"vila isabel","t":1,"v":0,"parte":0.1},{"nome":"mangueira","t":1,"v":0,"parte":0.1}]},{"a0":2017,"a1":2021,"grupos":[{"nome":"viradouro","t":1,"v":1,"parte":0.2857},{"nome":"portela","t":1,"v":0,"parte":0.1429},{"nome":"beija-flor","t":1,"v":0,"parte":0.1429},{"nome":"mocidade","t":1,"v":0,"parte":0.1429},{"nome":"mangueira","t":1,"v":0,"parte":0.1429},{"nome":"grande rio","t":0,"v":1,"parte":0.1429}]},{"a0":2022,"a1":2026,"grupos":[{"nome":"beija-flor","t":1,"v":2,"parte":0.3},{"nome":"viradouro","t":2,"v":1,"parte":0.3},{"nome":"imperatriz","t":1,"v":1,"parte":0.2},{"nome":"grande rio","t":1,"v":1,"parte":0.2}]}]});
+// carnaval: hover em blocos fixos de 5 anos (1932–1936 … 2022–2026), com contagem bruta do bloco
+function montarAnos(p) {
+  const obra = document.createElement("article");
+  obra.className = "obra"; obra.id = p.id;
+  const [cl, ct, cw, ch] = p.caixa;
+  obra.innerHTML = `
+    <h2>${esc(p.titulo)}</h2>
+    <div class="poster">
+      <img src="posteres/${p.id}/a3.jpg" alt="Pôster Rio de Janeiro, ${esc(p.titulo)}" width="1400" height="1980" draggable="false">
+      <div class="arte" style="left:${cl}%;top:${ct}%;width:${cw}%;height:${ch}%" tabindex="0" role="img" aria-label="${esc(p.titulo)}. Use as setas para ver cada bloco de 5 anos.">
+        <div class="veu cima"></div><div class="veu baixo"></div><div class="faixa"></div>
+        <div class="balao" aria-live="polite"></div>
+      </div>
+    </div>
+    <ul class="legenda">${Object.entries(p.cores).map(([nome, cor]) =>
+      `<li><span class="bola" style="background:${cor}"></span>${esc(nome)}</li>`).join("")}</ul>
+    <p class="fonte">${esc(p.fonte)}</p>`;
+  document.getElementById("vista").appendChild(obra);
+  const q = sel => obra.querySelector(sel);
+  const poster = q(".arte"), balao = q(".balao"), faixa = q(".faixa"), cima = q(".cima"), baixo = q(".baixo");
+  const N = p.anos.length, A0 = p.anos[0].a0, TOTAL = p.anos[N - 1].a1 - A0 + 1;
+  let atual = -1;
+  const yDe = b => ((b.a0 + b.a1 + 1) / 2 - A0) / TOTAL;
+  const lista = xs => xs.map(esc).join(", ");
+  function preencher(i) {
+    const a = p.anos[i];
+    const linhas = a.grupos.map(g => { const cor = p.todas[g.nome] || "#999"; return `
+      <li><span class="bola" style="background:${cor}"></span><span>${esc(g.nome)}</span><span class="pct">${pct(g.parte)}</span>
+        <span class="barra"><i style="width:${(g.parte * 100).toFixed(1)}%;background:${cor}"></i></span>
+        <span class="n">${g.t} ${g.t === 1 ? "título" : "títulos"} · ${g.v} ${g.v === 1 ? "vice" : "vices"}</span></li>`; }).join("");
+    const tot = a.grupos.reduce((s, g) => s + g.t + g.v, 0);
+    balao.innerHTML = `<h3>${a.a0}–${a.a1}</h3><p class="sub">${tot} lugares no pódio (títulos e vices)</p><ol>${linhas}</ol>`;
+  }
+  const esconder = () => poster.classList.remove("ativo");
+  esconderTodos.push(esconder);
+  function mostrar(i, x, y) {
+    if (!poster.classList.contains("ativo")) esconderTodos.forEach(f => f());
+    const h = poster.clientHeight, w = poster.clientWidth;
+    if (i !== atual) { atual = i; preencher(i); }
+    const a = p.anos[i], y0 = (a.a0 - A0) / TOTAL * h, y1 = (a.a1 - A0 + 1) / TOTAL * h;
+    faixa.style.top = y0 + "px"; faixa.style.height = (y1 - y0) + "px";
+    cima.style.height = y0 + "px"; baixo.style.height = (h - y1) + "px";
+    poster.classList.add("ativo");
+    const bw = balao.offsetWidth, bh = balao.offsetHeight, folga = 18;
+    let bx = x + folga;
+    if (bx + bw > w - 8) bx = x - bw - folga;
+    if (bx < 8) bx = Math.max(8, Math.min(w - bw - 8, x - bw / 2));
+    balao.style.left = bx + "px"; balao.style.top = Math.max(8, Math.min(h - bh - 8, y - bh / 2)) + "px";
+  }
+  function aoPonteiro(e) {
+    const r = poster.getBoundingClientRect();
+    const ano = A0 + Math.min(TOTAL - 1, Math.max(0, Math.floor((e.clientY - r.top) / r.height * TOTAL)));
+    const i = p.anos.findIndex(b => ano >= b.a0 && ano <= b.a1);
+    mostrar(i, e.clientX - r.left, e.clientY - r.top);
+  }
+  poster.addEventListener("pointermove", aoPonteiro);
+  poster.addEventListener("pointerdown", aoPonteiro);
+  poster.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") esconder(); });
+  poster.addEventListener("keydown", e => {
+    if (!["ArrowDown", "ArrowUp", "Escape"].includes(e.key)) return;
+    e.preventDefault();
+    if (e.key === "Escape") return esconder();
+    const i = atual < 0 ? 0 : (atual + (e.key === "ArrowDown" ? 1 : N - 1)) % N;
+    mostrar(i, poster.clientWidth * 0.5, yDe(p.anos[i]) * poster.clientHeight);
+  });
+  poster.addEventListener("blur", esconder);
+}
+
+POSTERES.forEach(p => p.tipo === "anos" ? montarAnos(p) : montar(p));
 // links antigos (#arvores, #aves) continuam levando ao pôster
 const alvo = location.hash && document.getElementById(location.hash.slice(1));
 if (alvo) alvo.scrollIntoView();
