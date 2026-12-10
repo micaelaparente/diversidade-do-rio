@@ -2,8 +2,8 @@
 <html lang="pt-BR">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>diversidade do rio em dados</title>
-<meta name="description" content="Rio de Janeiro em dados: árvores floridas, aves migratórias e as campeãs do carnaval.">
+<title>data art: diversidade do rio</title>
+<meta name="description" content="Rio de Janeiro em dados: pôsteres de árvores floridas, aves migratórias e campeãs do carnaval, e o mapa dos nomes fantasia do comércio de rua.">
 <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
@@ -43,28 +43,28 @@ html { background: var(--bg); }
 body {
   margin: 0; -webkit-font-smoothing: antialiased;
   background: var(--bg); color: var(--fg); font-family: var(--mono); font-size: 14px; line-height: 1.55;
-  padding-block: 0 40px;
-  padding-left: max(clamp(16px, 3vw, 32px), env(safe-area-inset-left, 0px));
-  padding-right: max(clamp(16px, 3vw, 32px), env(safe-area-inset-right, 0px));
+  padding-block: 28px 40px;
+  padding-left: max(clamp(20px, 5vw, 48px), env(safe-area-inset-left, 0px));
+  padding-right: max(clamp(20px, 5vw, 48px), env(safe-area-inset-right, 0px));
 }
-.pagina { max-width: 1200px; margin: 0 auto; display: grid; gap: 28px; }
-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px;
-  padding-block: 14px; border-bottom: 1px solid var(--linha); }
-h1 { font: 400 clamp(30px, 5vw, 48px)/1.08 var(--display); letter-spacing: -.02em; margin: 0 0 8px; text-wrap: balance; }
+.pagina { max-width: 1200px; margin: 0 auto; }
+header { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+h1 { font: 400 clamp(40px, 7.4vw, 84px)/1.04 var(--display); letter-spacing: -.02em; margin: 0; max-width: 16ch; text-wrap: balance; }
 .inicio { display: inline-flex; align-items: center; font: 400 24px/32px var(--display); color: var(--fg); text-decoration: none; transition: color .15s; }
 .inicio:hover { color: var(--red); }
 .dot { width: .42em; height: .42em; margin-left: .08em; background: var(--red); transition: background .15s;
   clip-path: polygon(25% 0,75% 0,75% 12.5%,87.5% 12.5%,87.5% 25%,100% 25%,100% 75%,87.5% 75%,87.5% 87.5%,75% 87.5%,75% 100%,25% 100%,25% 87.5%,12.5% 87.5%,12.5% 75%,0 75%,0 25%,12.5% 25%,12.5% 12.5%,25% 12.5%); }
 a:focus-visible, .arte:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
 
-.abertura { display: grid; gap: 8px; }
+.abertura { display: grid; gap: 28px; padding: clamp(40px, 7vh, 72px) 0 clamp(40px, 6vh, 64px); }
 .sobre { margin: 0; max-width: 68ch; font: 400 15px/1.6 var(--mono); }
 .descricao { margin: 0; color: var(--muted); font: 400 13px/1.6 var(--mono); }
-.vista { display: grid; grid-template-columns: repeat(2, minmax(0, max(340px, calc((100vh - 80px) * 1400 / 1980)))); justify-content: start; gap: 48px 40px; align-items: start; }
-@media (max-width: 760px) { .vista { grid-template-columns: minmax(0, 560px); } }
+.vista { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px 24px; align-items: start; }
+@media (max-width: 1000px) { .vista { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 680px) { .vista { grid-template-columns: minmax(0, 560px); } }
 
-.obra { display: grid; gap: 16px; min-width: 0; scroll-margin-top: 16px; }
-.obra h2 { text-transform: lowercase; font-family: var(--display); font-weight: 400; font-size: clamp(24px, 3vw, 32px); line-height: 1.1; margin: 0; }
+.obra { display: grid; grid-row: span 4; grid-template-rows: subgrid; gap: 16px; min-width: 0; scroll-margin-top: 16px; }
+.obra h2 { text-transform: lowercase; font: 400 22px/1.15 var(--display); letter-spacing: -.01em; margin: 0; }
 .poster { position: relative; width: 100%; aspect-ratio: 1400 / 1980; background: #fff;
   box-shadow: 0 1px 2px var(--sombra), 0 10px 34px rgba(22, 22, 22, .10); }
 .arte { position: absolute; left: 4.929%; top: 3.586%; width: 89.929%; height: 80.96%; cursor: crosshair; touch-action: manipulation; }
@@ -93,6 +93,27 @@ a:focus-visible, .arte:focus-visible { outline: 2px solid var(--acento); outline
 .legenda li { display: flex; align-items: center; gap: 8px; }
 .fonte { white-space: pre-line; margin: 0; font-size: 11.5px; color: var(--muted); }
 @media (prefers-reduced-motion: reduce) { .veu, .faixa, .balao { transition: none; } }
+
+/* duas seções, no padrão da home: linha fina, rótulo numa coluna de 220px, conteúdo à direita */
+.rotulo { font: 500 12px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.rotulo { margin: 0; grid-column: 1; grid-row: 1; }
+.bloco { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 24px; padding: 36px 0; border-top: 1px solid var(--linha); scroll-margin-top: 16px; }
+.insta { color: var(--red); text-decoration: none; border-bottom: 1px solid transparent; transition: border-color .15s; }
+.insta:hover { border-color: var(--red); }
+.bloco > :not(.rotulo) { grid-column: 2; }
+.bloco .projeto-img { margin-top: 16px; }
+@media (max-width: 680px) { .bloco { grid-template-columns: minmax(0, 1fr); gap: 16px; } .bloco > :not(.rotulo) { grid-column: 1; } .rotulo { grid-row: auto; } }
+.redlink { font: 400 17px/1.4 var(--sans); color: var(--red); display: inline-flex; gap: 8px; text-decoration: none;
+  border-bottom: 1px solid transparent; transition: border-color .15s; }
+.redlink:hover { border-color: var(--red); }
+.proj-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px 32px; flex-wrap: wrap; }
+.proj-title { margin: 0; font: 400 22px/1.15 var(--display); letter-spacing: -.01em; }
+.proj-sub { margin: 6px 0 0; max-width: 60ch; font-size: 13px; color: var(--muted); }
+.projeto-img { display: block; overflow: hidden; background: #e8e8e2; }
+.projeto-img img { display: block; width: 100%; height: auto; transition: transform .5s ease; }
+.projeto-img:hover img { transform: scale(1.02); }
+footer { padding-top: 28px; border-top: 1px solid var(--linha); display: flex; justify-content: flex-end; }
+@media (prefers-reduced-motion: reduce) { .projeto-img img { transition: none; } }
 </style>
 
 <div class="pagina">
@@ -101,12 +122,32 @@ a:focus-visible, .arte:focus-visible { outline: 2px solid var(--acento); outline
   </header>
 
   <div class="abertura">
-    <h1>diversidade do rio em dados</h1>
-    <p class="sobre">Os trabalhos foram realizados após a participação no curso de Visualização artística de dados da EAV, ministrado pelos professores Joy Till e Luiz Ludwig.</p>
-    <p class="descricao">Rio de Janeiro em dados. Altura: o tempo (mês do ano; no carnaval, o ano). Largura: percentual.</p>
+    <h1>data art: diversidade do rio</h1>
+    <p class="sobre">Os trabalhos foram realizados após a participação no curso de Visualização artística de dados da EAV, ministrado pelos professores Joy Till e Luiz Ludwig. Mais trabalhos no Instagram <a class="insta" href="https://www.instagram.com/mica.artlab/">@mica.artlab</a>.</p>
   </div>
 
-  <main class="vista" id="vista"></main>
+  <main>
+    <section class="bloco" id="posteres" aria-labelledby="t-posteres">
+      <h2 class="rotulo" id="t-posteres">01 · pôsteres</h2>
+      <div class="vista" id="vista"></div>
+    </section>
+
+    <section class="bloco" id="nomes-fantasia" aria-labelledby="t-nomes">
+      <h2 class="rotulo" id="t-nomes">02 · mapa</h2>
+      <div class="proj-head">
+        <div>
+          <h3 class="proj-title">nomes fantasia</h3>
+          <p class="proj-sub">Uma homenagem à criatividade do carioca em dar nome ao comércio de rua: cerca de 52 mil estabelecimentos mapeados pelo tipo de nome (diminutivos, laços de família, palavras em inglês) e onde cada tipo se concentra na cidade.</p>
+        </div>
+        <a class="redlink" href="https://micaelaparente.github.io/nomes-fantasia/">ver projeto <span aria-hidden="true">→</span></a>
+      </div>
+      <a class="projeto-img" href="https://micaelaparente.github.io/nomes-fantasia/" tabindex="-1" aria-hidden="true"><img src="img/nomes-fantasia.jpg" width="1600" height="812" loading="lazy" alt=""></a>
+    </section>
+  </main>
+
+  <footer>
+    <a class="redlink" href="https://micaelaparente.github.io/">voltar para o site <span aria-hidden="true">→</span></a>
+  </footer>
 </div>
 
 <script>
@@ -175,7 +216,7 @@ function montar(p) {
     const bw = balao.offsetWidth, bh = balao.offsetHeight, folga = 18;
     let bx = x + folga;
     if (bx + bw > w - 8) bx = x - bw - folga;
-    if (bx < 8) bx = Math.max(8, Math.min(w - bw - 8, x - bw / 2));
+    if (bx < 8) bx = Math.min(w - bw - 8, x - bw / 2);
     const by = Math.max(8, Math.min(h - bh - 8, y - bh / 2));
     balao.style.left = bx + "px"; balao.style.top = by + "px";
   }
@@ -199,7 +240,7 @@ function montar(p) {
   poster.addEventListener("blur", esconder);
 }
 
-POSTERES.push({"id":"carnaval","tipo":"anos","titulo":"campeãs e vice-campeãs do carnaval","periodo":"1932–2026","fonte":"108 títulos e 88 vices das escolas de samba do rio de janeiro, 1932–2026.\nna vertical, os anos; na horizontal, a % dos lugares no pódio nos anos em volta (±4).\ndados: wikipédia.","cores":{"mangueira":"#ff48b0","portela":"#3d9be9","beija-flor":"#2b4fb8","salgueiro":"#f2343f","império serrano":"#1d7a4e","imperatriz":"#00a95c","mocidade":"#7dd957"},"todas":{"mangueira":"#ff48b0","portela":"#3d9be9","beija-flor":"#2b4fb8","salgueiro":"#f2343f","império serrano":"#1d7a4e","imperatriz":"#00a95c","mocidade":"#7dd957","unidos da tijuca":"#ffe13a","viradouro":"#c8173a","grande rio":"#00a95c","vila isabel":"#7cc8f5","unidos da capela":"#2b4fb8","estácio de sá":"#f2343f","vizinha faladeira":"#2b4fb8","prazer da serrinha":"#8e5bd6","recreio de ramos":"#ff7a2f"},"caixa":[5.074,3.562,89.954,80.916],"anos":[{"a0":1932,"a1":1939,"grupos":[{"nome":"mangueira","t":3,"v":3,"parte":0.4},{"nome":"portela","t":2,"v":3,"parte":0.3333},{"nome":"unidos da tijuca","t":1,"v":1,"parte":0.1333},{"nome":"vizinha faladeira","t":1,"v":0,"parte":0.0667},{"nome":"recreio de ramos","t":1,"v":0,"parte":0.0667}]},{"a0":1940,"a1":1949,"grupos":[{"nome":"mangueira","t":2,"v":6,"parte":0.4211},{"nome":"portela","t":7,"v":1,"parte":0.4211},{"nome":"império serrano","t":2,"v":0,"parte":0.1053},{"nome":"unidos da tijuca","t":0,"v":1,"parte":0.0526}]},{"a0":1950,"a1":1959,"grupos":[{"nome":"império serrano","t":4,"v":4,"parte":0.381},{"nome":"portela","t":5,"v":2,"parte":0.3333},{"nome":"mangueira","t":2,"v":1,"parte":0.1429},{"nome":"prazer da serrinha","t":1,"v":0,"parte":0.0476},{"nome":"unidos da capela","t":1,"v":0,"parte":0.0476},{"nome":"salgueiro","t":0,"v":1,"parte":0.0476}]},{"a0":1960,"a1":1969,"grupos":[{"nome":"mangueira","t":4,"v":3,"parte":0.3043},{"nome":"salgueiro","t":4,"v":2,"parte":0.2609},{"nome":"império serrano","t":1,"v":4,"parte":0.2174},{"nome":"portela","t":4,"v":0,"parte":0.1739},{"nome":"unidos da capela","t":1,"v":0,"parte":0.0435}]},{"a0":1970,"a1":1979,"grupos":[{"nome":"mangueira","t":1,"v":4,"parte":0.25},{"nome":"salgueiro","t":3,"v":1,"parte":0.2},{"nome":"beija-flor","t":3,"v":1,"parte":0.2},{"nome":"portela","t":1,"v":3,"parte":0.2},{"nome":"império serrano","t":1,"v":1,"parte":0.1},{"nome":"mocidade","t":1,"v":0,"parte":0.05}]},{"a0":1980,"a1":1989,"grupos":[{"nome":"beija-flor","t":2,"v":4,"parte":0.2222},{"nome":"portela","t":2,"v":3,"parte":0.1852},{"nome":"mangueira","t":4,"v":1,"parte":0.1852},{"nome":"mocidade","t":1,"v":3,"parte":0.1481},{"nome":"imperatriz","t":3,"v":0,"parte":0.1111},{"nome":"vila isabel","t":1,"v":1,"parte":0.0741},{"nome":"império serrano","t":1,"v":1,"parte":0.0741}]},{"a0":1990,"a1":1999,"grupos":[{"nome":"mocidade","t":3,"v":2,"parte":0.25},{"nome":"imperatriz","t":3,"v":2,"parte":0.25},{"nome":"salgueiro","t":1,"v":2,"parte":0.15},{"nome":"beija-flor","t":1,"v":2,"parte":0.15},{"nome":"estácio de sá","t":1,"v":0,"parte":0.05},{"nome":"mangueira","t":1,"v":0,"parte":0.05},{"nome":"portela","t":0,"v":1,"parte":0.05},{"nome":"viradouro","t":1,"v":0,"parte":0.05}]},{"a0":2000,"a1":2009,"grupos":[{"nome":"beija-flor","t":5,"v":4,"parte":0.45},{"nome":"salgueiro","t":1,"v":1,"parte":0.1},{"nome":"mangueira","t":1,"v":1,"parte":0.1},{"nome":"unidos da tijuca","t":0,"v":2,"parte":0.1},{"nome":"imperatriz","t":2,"v":0,"parte":0.1},{"nome":"grande rio","t":0,"v":2,"parte":0.1},{"nome":"vila isabel","t":1,"v":0,"parte":0.05}]},{"a0":2010,"a1":2019,"grupos":[{"nome":"unidos da tijuca","t":3,"v":2,"parte":0.2632},{"nome":"beija-flor","t":3,"v":1,"parte":0.2105},{"nome":"salgueiro","t":0,"v":3,"parte":0.1579},{"nome":"mangueira","t":2,"v":0,"parte":0.1053},{"nome":"portela","t":1,"v":0,"parte":0.0526},{"nome":"mocidade","t":1,"v":0,"parte":0.0526},{"nome":"vila isabel","t":1,"v":0,"parte":0.0526},{"nome":"viradouro","t":0,"v":1,"parte":0.0526},{"nome":"grande rio","t":0,"v":1,"parte":0.0526}]},{"a0":2020,"a1":2026,"grupos":[{"nome":"viradouro","t":3,"v":1,"parte":0.3333},{"nome":"beija-flor","t":1,"v":2,"parte":0.25},{"nome":"grande rio","t":1,"v":2,"parte":0.25},{"nome":"imperatriz","t":1,"v":1,"parte":0.1667}]}]});
+POSTERES.push({"id":"carnaval","tipo":"anos","titulo":"carnaval","periodo":"1932–2026","fonte":"108 títulos e 88 vices das escolas de samba do rio de janeiro, 1932–2026.\nna vertical, os anos; na horizontal, a % dos lugares no pódio nos anos em volta (±4).\ndados: wikipédia.","cores":{"mangueira":"#ff48b0","portela":"#3d9be9","beija-flor":"#2b4fb8","salgueiro":"#f2343f","império serrano":"#1d7a4e","imperatriz":"#00a95c","mocidade":"#7dd957"},"todas":{"mangueira":"#ff48b0","portela":"#3d9be9","beija-flor":"#2b4fb8","salgueiro":"#f2343f","império serrano":"#1d7a4e","imperatriz":"#00a95c","mocidade":"#7dd957","unidos da tijuca":"#ffe13a","viradouro":"#c8173a","grande rio":"#00a95c","vila isabel":"#7cc8f5","unidos da capela":"#2b4fb8","estácio de sá":"#f2343f","vizinha faladeira":"#2b4fb8","prazer da serrinha":"#8e5bd6","recreio de ramos":"#ff7a2f"},"caixa":[5.074,3.562,89.954,80.916],"anos":[{"a0":1932,"a1":1939,"grupos":[{"nome":"mangueira","t":3,"v":3,"parte":0.4},{"nome":"portela","t":2,"v":3,"parte":0.3333},{"nome":"unidos da tijuca","t":1,"v":1,"parte":0.1333},{"nome":"vizinha faladeira","t":1,"v":0,"parte":0.0667},{"nome":"recreio de ramos","t":1,"v":0,"parte":0.0667}]},{"a0":1940,"a1":1949,"grupos":[{"nome":"mangueira","t":2,"v":6,"parte":0.4211},{"nome":"portela","t":7,"v":1,"parte":0.4211},{"nome":"império serrano","t":2,"v":0,"parte":0.1053},{"nome":"unidos da tijuca","t":0,"v":1,"parte":0.0526}]},{"a0":1950,"a1":1959,"grupos":[{"nome":"império serrano","t":4,"v":4,"parte":0.381},{"nome":"portela","t":5,"v":2,"parte":0.3333},{"nome":"mangueira","t":2,"v":1,"parte":0.1429},{"nome":"prazer da serrinha","t":1,"v":0,"parte":0.0476},{"nome":"unidos da capela","t":1,"v":0,"parte":0.0476},{"nome":"salgueiro","t":0,"v":1,"parte":0.0476}]},{"a0":1960,"a1":1969,"grupos":[{"nome":"mangueira","t":4,"v":3,"parte":0.3043},{"nome":"salgueiro","t":4,"v":2,"parte":0.2609},{"nome":"império serrano","t":1,"v":4,"parte":0.2174},{"nome":"portela","t":4,"v":0,"parte":0.1739},{"nome":"unidos da capela","t":1,"v":0,"parte":0.0435}]},{"a0":1970,"a1":1979,"grupos":[{"nome":"mangueira","t":1,"v":4,"parte":0.25},{"nome":"salgueiro","t":3,"v":1,"parte":0.2},{"nome":"beija-flor","t":3,"v":1,"parte":0.2},{"nome":"portela","t":1,"v":3,"parte":0.2},{"nome":"império serrano","t":1,"v":1,"parte":0.1},{"nome":"mocidade","t":1,"v":0,"parte":0.05}]},{"a0":1980,"a1":1989,"grupos":[{"nome":"beija-flor","t":2,"v":4,"parte":0.2222},{"nome":"portela","t":2,"v":3,"parte":0.1852},{"nome":"mangueira","t":4,"v":1,"parte":0.1852},{"nome":"mocidade","t":1,"v":3,"parte":0.1481},{"nome":"imperatriz","t":3,"v":0,"parte":0.1111},{"nome":"vila isabel","t":1,"v":1,"parte":0.0741},{"nome":"império serrano","t":1,"v":1,"parte":0.0741}]},{"a0":1990,"a1":1999,"grupos":[{"nome":"mocidade","t":3,"v":2,"parte":0.25},{"nome":"imperatriz","t":3,"v":2,"parte":0.25},{"nome":"salgueiro","t":1,"v":2,"parte":0.15},{"nome":"beija-flor","t":1,"v":2,"parte":0.15},{"nome":"estácio de sá","t":1,"v":0,"parte":0.05},{"nome":"mangueira","t":1,"v":0,"parte":0.05},{"nome":"portela","t":0,"v":1,"parte":0.05},{"nome":"viradouro","t":1,"v":0,"parte":0.05}]},{"a0":2000,"a1":2009,"grupos":[{"nome":"beija-flor","t":5,"v":4,"parte":0.45},{"nome":"salgueiro","t":1,"v":1,"parte":0.1},{"nome":"mangueira","t":1,"v":1,"parte":0.1},{"nome":"unidos da tijuca","t":0,"v":2,"parte":0.1},{"nome":"imperatriz","t":2,"v":0,"parte":0.1},{"nome":"grande rio","t":0,"v":2,"parte":0.1},{"nome":"vila isabel","t":1,"v":0,"parte":0.05}]},{"a0":2010,"a1":2019,"grupos":[{"nome":"unidos da tijuca","t":3,"v":2,"parte":0.2632},{"nome":"beija-flor","t":3,"v":1,"parte":0.2105},{"nome":"salgueiro","t":0,"v":3,"parte":0.1579},{"nome":"mangueira","t":2,"v":0,"parte":0.1053},{"nome":"portela","t":1,"v":0,"parte":0.0526},{"nome":"mocidade","t":1,"v":0,"parte":0.0526},{"nome":"vila isabel","t":1,"v":0,"parte":0.0526},{"nome":"viradouro","t":0,"v":1,"parte":0.0526},{"nome":"grande rio","t":0,"v":1,"parte":0.0526}]},{"a0":2020,"a1":2026,"grupos":[{"nome":"viradouro","t":3,"v":1,"parte":0.3333},{"nome":"beija-flor","t":1,"v":2,"parte":0.25},{"nome":"grande rio","t":1,"v":2,"parte":0.25},{"nome":"imperatriz","t":1,"v":1,"parte":0.1667}]}]});
 // carnaval: hover por década (1932–1939, 1940–1949 … 2020–2026), com contagem bruta da década
 function montarAnos(p) {
   const obra = document.createElement("article");
@@ -246,7 +287,7 @@ function montarAnos(p) {
     const bw = balao.offsetWidth, bh = balao.offsetHeight, folga = 18;
     let bx = x + folga;
     if (bx + bw > w - 8) bx = x - bw - folga;
-    if (bx < 8) bx = Math.max(8, Math.min(w - bw - 8, x - bw / 2));
+    if (bx < 8) bx = Math.min(w - bw - 8, x - bw / 2);
     balao.style.left = bx + "px"; balao.style.top = Math.max(8, Math.min(h - bh - 8, y - bh / 2)) + "px";
   }
   function aoPonteiro(e) {
